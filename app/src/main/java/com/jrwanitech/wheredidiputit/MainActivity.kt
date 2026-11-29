@@ -14,6 +14,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -38,6 +39,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -885,141 +887,73 @@ fun HomeScreen(
             text = "Search by item, location, container, notes, or category.",
             fontSize = 13.sp
         )
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        Text(
-            text = "Filter & Sort",
-            fontSize = 18.sp
-        )
-
-        Spacer(
-            modifier = Modifier.height(8.dp)
-        )
-
-        /*
-         * SORT DROPDOWN
-         */
-        Box(
-            modifier = Modifier.fillMaxWidth()
-        ) {
-
-            Button(
-                onClick = {
-                    sortMenuExpanded = !sortMenuExpanded
-                },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-
-                Text("Sort: $sortOption")
-            }
-
-            DropdownMenu(
-                expanded = sortMenuExpanded,
-                onDismissRequest = {
-                    sortMenuExpanded = false
-                }
-            ) {
-
-                DropdownMenuItem(
-                    text = {
-                        Text("Newest")
-                    },
-                    onClick = {
-
-                        sortOption = "Newest"
-                        sortMenuExpanded = false
-                    }
-                )
-
-                DropdownMenuItem(
-                    text = {
-                        Text("Oldest")
-                    },
-                    onClick = {
-
-                        sortOption = "Oldest"
-                        sortMenuExpanded = false
-                    }
-                )
-
-                DropdownMenuItem(
-                    text = {
-                        Text("A–Z")
-                    },
-                    onClick = {
-
-                        sortOption = "A–Z"
-                        sortMenuExpanded = false
-                    }
-                )
-            }
-        }
-
-        Spacer(
-            modifier = Modifier.height(8.dp)
-        )
+        Spacer(modifier = Modifier.height(12.dp))
 
 
         /*
-         * COMPACT CATEGORY AND IMPORTANT FILTERS
+         * COMPACT FILTER & SORT HEADER
          */
-
-// Category heading and Important toggle
         Row(
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
 
             Text(
-                text = "Category",
-                fontSize = 15.sp,
-                modifier = Modifier.padding(top = 10.dp)
+                text = "Filter & Sort",
+                fontSize = 18.sp
             )
 
-            Spacer(
-                modifier = Modifier.weight(1f)
-            )
+            /*
+             * SORT DROPDOWN
+             */
+            Box {
 
-            FilterChip(
-                selected = importantOnly,
-                onClick = {
-                    importantOnly = !importantOnly
-                },
-                label = {
-                    Text(
-                        if (importantOnly) {
-                            "⭐ Important"
-                        } else {
-                            "☆ Important"
+                Button(
+                    onClick = {
+                        sortMenuExpanded = !sortMenuExpanded
+                    }
+                ) {
+                    Text("Sort: $sortOption ▼")
+                }
+
+                DropdownMenu(
+                    expanded = sortMenuExpanded,
+                    onDismissRequest = {
+                        sortMenuExpanded = false
+                    }
+                ) {
+
+                    DropdownMenuItem(
+                        text = {
+                            Text("Newest")
+                        },
+                        onClick = {
+                            sortOption = "Newest"
+                            sortMenuExpanded = false
+                        }
+                    )
+
+                    DropdownMenuItem(
+                        text = {
+                            Text("Oldest")
+                        },
+                        onClick = {
+                            sortOption = "Oldest"
+                            sortMenuExpanded = false
+                        }
+                    )
+
+                    DropdownMenuItem(
+                        text = {
+                            Text("A–Z")
+                        },
+                        onClick = {
+                            sortOption = "A–Z"
+                            sortMenuExpanded = false
                         }
                     )
                 }
-            )
-        }
-
-        Spacer(
-            modifier = Modifier.height(4.dp)
-        )
-
-// Horizontally scrollable category chips
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
-        ) {
-
-            categories.forEach { categoryOption ->
-
-                FilterChip(
-                    selected = selectedCategory == categoryOption,
-                    onClick = {
-                        selectedCategory = categoryOption
-                    },
-                    label = {
-                        Text(categoryOption)
-                    },
-                    modifier = Modifier.padding(end = 8.dp)
-                )
             }
         }
 
@@ -1027,33 +961,158 @@ fun HomeScreen(
             modifier = Modifier.height(12.dp)
         )
 
-
         /*
-         * SEARCH RESULTS COUNT
-         */
-        if (searchText.isNotBlank()) {
-
+ * COMPACT CATEGORY AND IMPORTANT FILTERS
+ */
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Text(
-                text = "${sortedItems.size} result(s) found.",
-                fontSize = 16.sp
-            )
-
-            Spacer(
-                modifier = Modifier.height(8.dp)
-            )
-        }
-
-        if (importantOnly) {
-
-            Text(
-                text = "⭐ Showing ${sortedItems.size} important item(s).",
+                text = "Category",
                 fontSize = 15.sp
             )
 
-            Spacer(
-                modifier = Modifier.height(16.dp)
+            Spacer(modifier = Modifier.weight(1f))
+
+            FilterChip(
+                selected = importantOnly,
+                onClick = { importantOnly = !importantOnly },
+                label = {
+                    Text(if (importantOnly) "⭐ Important" else "☆ Important")
+                }
             )
         }
+
+        Spacer(modifier = Modifier.height(4.dp))
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            categories.forEach { categoryOption ->
+                FilterChip(
+                    selected = selectedCategory == categoryOption,
+                    onClick = { selectedCategory = categoryOption },
+                    label = { Text(categoryOption) },
+                    modifier = Modifier.padding(end = 6.dp)
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+
+        /*
+         * COMPACT VISIBLE ITEM LIST
+         */
+
+// Show search results count
+        if (searchText.isNotBlank() && sortedItems.isNotEmpty()) {
+            Text(
+                text = "${sortedItems.size} result(s) found.",
+                fontSize = 14.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+        }
+
+// Display saved items
+        sortedItems.forEach { item ->
+
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 5.dp),
+                onClick = {
+                    onItemClick(item)
+                }
+            ) {
+                Row(
+                    modifier = Modifier.padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+
+                    // ITEM PHOTO
+                    if (!item.photoPath.isNullOrBlank()) {
+                        Image(
+                            painter = rememberAsyncImagePainter(item.photoPath),
+                            contentDescription = "Photo of ${item.name}",
+                            modifier = Modifier
+                                .height(84.dp)
+                                .fillMaxWidth(0.28f),
+                            contentScale = ContentScale.Crop
+                        )
+
+                        Spacer(
+                            modifier = Modifier.padding(horizontal = 6.dp)
+                        )
+                    }
+
+                    // ITEM INFORMATION
+                    Column(
+                        modifier = Modifier.weight(1f)
+                    ) {
+
+                        // ITEM NAME
+                        Text(
+                            text = if (item.isImportant) {
+                                "⭐ ${getCategoryIcon(item.category)} ${item.name}"
+                            } else {
+                                "${getCategoryIcon(item.category)} ${item.name}"
+                            },
+                            style = MaterialTheme.typography.titleMedium
+                        )
+
+                        // CATEGORY
+                        Text(
+                            text = item.category,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+
+                        Spacer(modifier = Modifier.height(5.dp))
+
+                        // LOCATION
+                        Text(
+                            text = "📍 ${item.location.ifBlank { "Not specified" }}",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+
+                        // SPECIFIC PLACE
+                        if (item.specificPlace.isNotBlank()) {
+                            Text(
+                                text = "📌 ${item.specificPlace}",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+
+                        // CONTAINER
+                        if (item.container.isNotBlank()) {
+                            Text(
+                                text = "📦 ${item.container}",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(5.dp))
+
+                        Text(
+                            text = "VIEW DETAILS →",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+
 
         /*
          * NO ITEMS AFTER FILTERING
@@ -1223,183 +1282,6 @@ fun HomeScreen(
                     Text("CLEAR FILTERS")
                 }
             }
-
-        } else {
-
-            /*
-             * ITEM LIST
-             */
-            sortedItems.forEach { item ->
-
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 8.dp),
-                    onClick = {
-                        onItemClick(item)
-                    }
-                ) {
-
-                    Row(
-                        modifier = Modifier.padding(12.dp)
-                    ) {
-
-                        // ITEM PHOTO THUMBNAIL
-                        if (!item.photoPath.isNullOrBlank()) {
-
-                            Image(
-                                painter = rememberAsyncImagePainter(item.photoPath),
-                                contentDescription = "Photo of ${item.name}",
-                                modifier = Modifier
-                                    .height(90.dp)
-                                    .fillMaxWidth(0.28f),
-                                contentScale = ContentScale.Crop
-                            )
-
-                            Spacer(
-                                modifier = Modifier.padding(horizontal = 6.dp)
-                            )
-                        }
-
-                        // ITEM INFORMATION
-                        Column(
-                            modifier = Modifier.weight(1f)
-                        ) {
-
-                        /*
-                         * ITEM NAME
-                         */
-                        Text(
-                            text = if (item.isImportant) {
-                                "⭐ ${getCategoryIcon(item.category)}  ${item.name}"
-                            } else {
-                                "${getCategoryIcon(item.category)}  ${item.name}"
-                            },
-                            fontSize = 22.sp
-                        )
-                        if (item.isImportant) {
-
-                            Text(
-                                text = "⭐ IMPORTANT",
-                                fontSize = 13.sp
-                            )
-                        }
-
-                        Spacer(
-                            modifier = Modifier.height(4.dp)
-                        )
-
-                        /*
-                         * CATEGORY
-                         */
-                        Text(
-                            text = item.category,
-                            fontSize = 15.sp
-                        )
-
-                        Spacer(
-                            modifier = Modifier.height(8.dp)
-                        )
-
-                        /*
-                         * LOCATION
-                         */
-                        Text(
-                            text = "📍  Where",
-                            fontSize = 13.sp
-                        )
-
-                        Text(
-                            text = if (item.location.isBlank()) {
-                                "Not specified"
-                            } else {
-                                item.location
-                            },
-                            fontSize = 18.sp
-                        )
-
-                        /*
-                         * SPECIFIC PLACE
-                         */
-                        if (item.specificPlace.isNotBlank()) {
-
-                            Spacer(
-                                modifier = Modifier.height(8.dp)
-                            )
-
-                            Text(
-                                text = "📌 Specific place",
-                                fontSize = 13.sp
-                            )
-
-                            Text(
-                                text = item.specificPlace,
-                                fontSize = 17.sp
-                            )
-                        }
-
-                        /*
-                         * CONTAINER
-                         */
-                        if (item.container.isNotBlank()) {
-
-                            Spacer(
-                                modifier = Modifier.height(8.dp)
-                            )
-
-                            Text(
-                                text = "📦 Container",
-                                fontSize = 13.sp
-                            )
-
-                            Text(
-                                text = item.container,
-                                fontSize = 17.sp
-                            )
-                        }
-
-                        Spacer(
-                            modifier = Modifier.height(12.dp)
-                        )
-
-                        /*
-                         * ADDED DATE
-                         */
-                        /*
- * ADDED DATE
- */
-                        Text(
-                            text = "Added: ${formatItemDate(item.createdAt)}",
-                            fontSize = 14.sp
-                        )
-
-                        Spacer(
-                            modifier = Modifier.height(6.dp)
-                        )
-
-                        /*
-                         * LAST UPDATED DATE
-                         */
-                        Text(
-                            text = "Last Updated: ${formatUpdatedDate(item.updatedAt)}",
-                            fontSize = 14.sp
-                        )
-
-                        Spacer(
-                            modifier = Modifier.height(12.dp)
-                        )
-
-                        /*
-                         * VIEW DETAILS
-                         */
-                            Text(
-                                text = "VIEW DETAILS  →",
-                                fontSize = 15.sp
-                            )
-                        } // Closes item information Column
-                    } // Closes Row
-                } // Closes Card
-            }
         }
 
         Spacer(
@@ -1421,16 +1303,15 @@ fun HomeScreen(
             modifier = Modifier.height(10.dp)
         )
 
-        Button(
+        TextButton(
             onClick = onAboutHelp,
             modifier = Modifier.fillMaxWidth()
         ) {
-
-            Text("ℹ ABOUT & HELP")
+            Text("ℹ About & Help")
         }
 
         Spacer(
-            modifier = Modifier.height(24.dp)
+            modifier = Modifier.height(12.dp)
         )
     }
 }
