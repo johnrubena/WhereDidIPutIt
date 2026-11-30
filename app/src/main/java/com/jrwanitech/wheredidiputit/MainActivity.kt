@@ -27,6 +27,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -1876,29 +1877,21 @@ fun ItemDetailsScreen(
             .padding(20.dp)
     ) {
 
-        // SCREEN HEADER
+        // COMPACT SCREEN HEADER
         Text(
             text = "Item Details",
-            style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.primary
         )
 
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
-        Text(
-            text = "Here is where you put this item.",
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        // ITEM HEADER CARD
+        // COMPACT ITEM HEADER CARD
         Card(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(12.dp)
             ) {
 
                 Text(
@@ -1907,27 +1900,26 @@ fun ItemDetailsScreen(
                     color = MaterialTheme.colorScheme.onSurface
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
                     text = item.category,
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
 
                 if (item.isImportant) {
 
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
 
                     Text(
-                        text = "⭐ IMPORTANT ITEM",
+                        text = "â­  IMPORTANT ITEM",
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary
                     )
                 }
             }
         }
-
         // ITEM PHOTO
         if (!item.photoPath.isNullOrBlank()) {
 
@@ -1941,7 +1933,7 @@ fun ItemDetailsScreen(
                     contentDescription = "Photo of ${item.name}",
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(240.dp),
+                        .height(180.dp),
                     contentScale = ContentScale.Fit
                 )
             }
@@ -1961,7 +1953,7 @@ fun ItemDetailsScreen(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(12.dp)
             ) {
 
                 // LOCATION
@@ -2063,7 +2055,7 @@ fun ItemDetailsScreen(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(12.dp)
             ) {
 
                 Text(
@@ -2079,11 +2071,11 @@ fun ItemDetailsScreen(
                     style = MaterialTheme.typography.bodyLarge
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 HorizontalDivider()
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 Text(
                     text = "Last Updated",
@@ -2099,8 +2091,7 @@ fun ItemDetailsScreen(
                 )
             }
         }
-
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
         // EDIT BUTTON
         Button(
@@ -2115,7 +2106,11 @@ fun ItemDetailsScreen(
         // DELETE BUTTON
         Button(
             onClick = onDelete,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.error,
+                contentColor = MaterialTheme.colorScheme.onError
+            )
         ) {
             Text("🗑 DELETE ITEM")
         }
@@ -2123,13 +2118,12 @@ fun ItemDetailsScreen(
         Spacer(modifier = Modifier.height(12.dp))
 
         // BACK BUTTON
-        Button(
+        TextButton(
             onClick = onBack,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("← BACK")
         }
-
         Spacer(modifier = Modifier.height(24.dp))
     }
 }
