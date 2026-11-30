@@ -3,8 +3,8 @@ package com.jrwanitech.wheredidiputit
 import android.os.Bundle
 import android.widget.Toast
 import android.content.Intent
-import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.app.Activity
 import android.net.Uri
 import android.speech.RecognizerIntent
 import androidx.activity.ComponentActivity
@@ -48,8 +48,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.Alignment
@@ -1333,7 +1333,6 @@ fun AddItemScreen(
     onCancel: () -> Unit
 ) {
     val context = LocalContext.current
-
     var isImportant by remember { mutableStateOf(false) }
     var name by remember { mutableStateOf("") }
     var location by remember { mutableStateOf("") }
@@ -1387,57 +1386,76 @@ fun AddItemScreen(
             .padding(20.dp)
     ) {
 
+
         // SCREEN HEADER
-        Text(
-            text = "Add New Item",
-            style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.primary
-        )
+        Column(
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(
+                text = "Add New Item",
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
 
-        Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(4.dp))
 
-        Text(
-            text = "Keep track of your belongings and find them easily later.",
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+            Text(
+                text = "Save your item's details so you can find it easily later.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
-        // PHOTO SECTION
+        // COMPACT PHOTO SECTION
         Card(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(12.dp)
             ) {
-                Text(
-                    text = "📷 Item Photo",
-                    style = MaterialTheme.typography.titleMedium
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "📷",
+                        fontSize = 24.sp
+                    )
 
-                Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.padding(horizontal = 6.dp))
 
-                Text(
-                    text = "Add a photo to help you recognize this item.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                    Column(
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = "Item Photo",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+
+                        Text(
+                            text = "Add a photo to recognize your item.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
 
                 if (photoUri != null) {
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(10.dp))
 
                     Image(
                         painter = rememberAsyncImagePainter(photoUri),
                         contentDescription = "Selected item photo",
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(220.dp),
+                            .height(160.dp),
                         contentScale = ContentScale.Fit
                     )
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 Button(
                     onClick = onPickPhoto,
@@ -1445,9 +1463,9 @@ fun AddItemScreen(
                 ) {
                     Text(
                         if (photoUri == null) {
-                            "CHOOSE ITEM PHOTO"
+                            "CHOOSE PHOTO"
                         } else {
-                            "CHANGE ITEM PHOTO"
+                            "CHANGE PHOTO"
                         }
                     )
                 }
@@ -1456,33 +1474,46 @@ fun AddItemScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // SMART VOICE ENTRY
+
+        // COMPACT SMART VOICE ENTRY SECTION
         Card(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(12.dp)
             ) {
-                Text(
-                    text = "🎤 Smart Voice Entry",
-                    style = MaterialTheme.typography.titleMedium
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "🎤",
+                        fontSize = 24.sp
+                    )
 
-                Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.padding(horizontal = 6.dp))
 
-                Text(
-                    text = "Describe your item and where you keep it. We'll fill in the details for you.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                    Column(
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = "Smart Voice Entry",
+                            style = MaterialTheme.typography.titleMedium
+                        )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                        Text(
+                            text = "Speak naturally to enter item details.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
 
                 Button(
                     onClick = {
-                        val intent = Intent(
-                            RecognizerIntent.ACTION_RECOGNIZE_SPEECH
-                        ).apply {
+                        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                             putExtra(
                                 RecognizerIntent.EXTRA_LANGUAGE_MODEL,
                                 RecognizerIntent.LANGUAGE_MODEL_FREE_FORM
@@ -1509,24 +1540,34 @@ fun AddItemScreen(
                     },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("ENTER ITEM BY VOICE")
+                    Text("🎙 SPEAK ITEM DETAILS")
                 }
 
                 if (voiceTranscript.isNotBlank()) {
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
-                        text = "Recognized speech: $voiceTranscript",
-                        style = MaterialTheme.typography.bodySmall,
+                        text = "Recognized speech:",
+                        style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    Text(
+                        text = voiceTranscript,
+                        style = MaterialTheme.typography.bodyMedium
                     )
                 }
             }
         }
 
+        Spacer(modifier = Modifier.height(16.dp))
+
         Spacer(modifier = Modifier.height(20.dp))
 
-        // ITEM INFORMATION
+
+        // COMPACT ITEM INFORMATION SECTION
         Text(
             text = "Item Information",
             style = MaterialTheme.typography.titleLarge
@@ -1538,8 +1579,10 @@ fun AddItemScreen(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(12.dp)
             ) {
+
+                // ITEM NAME
                 TextField(
                     value = name,
                     onValueChange = {
@@ -1567,49 +1610,61 @@ fun AddItemScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
-                Text(
-                    text = "Category",
-                    style = MaterialTheme.typography.titleSmall
-                )
-
-                Spacer(modifier = Modifier.height(6.dp))
-
-                Box(
-                    modifier = Modifier.fillMaxWidth()
+                // CATEGORY SELECTION
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Button(
-                        onClick = {
-                            categoryExpanded = !categoryExpanded
-                        },
-                        modifier = Modifier.fillMaxWidth()
+                    Column(
+                        modifier = Modifier.weight(1f)
                     ) {
-                        Text("CATEGORY: $category")
+                        Text(
+                            text = "Category",
+                            style = MaterialTheme.typography.titleSmall
+                        )
+
+                        Text(
+                            text = "Choose an item category",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
 
-                    DropdownMenu(
-                        expanded = categoryExpanded,
-                        onDismissRequest = {
-                            categoryExpanded = false
+                    Box {
+                        Button(
+                            onClick = {
+                                categoryExpanded = !categoryExpanded
+                            }
+                        ) {
+                            Text("$category ▼")
                         }
-                    ) {
-                        categories.forEach { categoryOption ->
-                            DropdownMenuItem(
-                                text = {
-                                    Text(categoryOption)
-                                },
-                                onClick = {
-                                    category = categoryOption
-                                    categoryExpanded = false
-                                }
-                            )
+
+                        DropdownMenu(
+                            expanded = categoryExpanded,
+                            onDismissRequest = {
+                                categoryExpanded = false
+                            }
+                        ) {
+                            categories.forEach { categoryOption ->
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(categoryOption)
+                                    },
+                                    onClick = {
+                                        category = categoryOption
+                                        categoryExpanded = false
+                                    }
+                                )
+                            }
                         }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
+                // IMPORTANT ITEM OPTION
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
@@ -1623,7 +1678,7 @@ fun AddItemScreen(
 
                     Text(
                         text = "⭐ Mark as Important",
-                        style = MaterialTheme.typography.bodyLarge
+                        style = MaterialTheme.typography.bodyMedium
                     )
                 }
             }
@@ -1631,7 +1686,9 @@ fun AddItemScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // LOCATION INFORMATION
+
+
+        // COMPACT LOCATION INFORMATION SECTION
         Text(
             text = "Where to Find It",
             style = MaterialTheme.typography.titleLarge
@@ -1643,8 +1700,9 @@ fun AddItemScreen(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(12.dp)
             ) {
+                // GENERAL LOCATION
                 TextField(
                     value = location,
                     onValueChange = {
@@ -1660,8 +1718,9 @@ fun AddItemScreen(
                     singleLine = true
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
+                // EXACT SPOT
                 TextField(
                     value = specificPlace,
                     onValueChange = {
@@ -1677,8 +1736,9 @@ fun AddItemScreen(
                     singleLine = true
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
+                // STORAGE CONTAINER
                 TextField(
                     value = container,
                     onValueChange = {
@@ -1696,9 +1756,10 @@ fun AddItemScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
-        // NOTES
+
+        // COMPACT ADDITIONAL NOTES SECTION
         Text(
             text = "Additional Notes",
             style = MaterialTheme.typography.titleLarge
@@ -1710,8 +1771,16 @@ fun AddItemScreen(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(12.dp)
             ) {
+                Text(
+                    text = "Add any useful details or reminders about this item.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
                 TextField(
                     value = notes,
                     onValueChange = {
@@ -1722,14 +1791,15 @@ fun AddItemScreen(
                         Text("Notes")
                     },
                     placeholder = {
-                        Text("Add important details or reminders...")
+                        Text("e.g. important details or reminders")
                     },
                     minLines = 4
                 )
             }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(16.dp))
+
 
         Text(
             text = "You can edit or delete this item later.",
@@ -1738,6 +1808,7 @@ fun AddItemScreen(
         )
 
         Spacer(modifier = Modifier.height(12.dp))
+
 
         // SAVE ITEM
         Button(
@@ -1763,17 +1834,18 @@ fun AddItemScreen(
             Text("SAVE ITEM")
         }
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(4.dp))
 
-        // CANCEL
-        Button(
+        // CANCEL / BACK TO HOME
+        TextButton(
             onClick = onCancel,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("BACK TO HOME")
+            Text("← BACK TO HOME")
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(16.dp))
+
     }
 }
 
@@ -2110,82 +2182,101 @@ fun EditItemScreen(
             .verticalScroll(scrollState)
             .padding(20.dp)
     ) {
-        // SCREEN HEADER
-        Text(
-            text = "Edit Item",
-            style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.primary
-        )
 
-        Spacer(modifier = Modifier.height(6.dp))
+        // COMPACT SCREEN HEADER
+        Column(
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(
+                text = "Edit Item",
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
 
-        Text(
-            text = "Update your item's details and storage location.",
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+            Spacer(modifier = Modifier.height(4.dp))
 
-        Spacer(modifier = Modifier.height(24.dp))
+            Text(
+                text = "Update your item's details and storage location.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
 
-        // PHOTO SECTION
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // COMPACT PHOTO SECTION
         Card(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(12.dp)
             ) {
-                Text(
-                    text = "📷 Item Photo",
-                    style = MaterialTheme.typography.titleMedium
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "📷",
+                        fontSize = 24.sp
+                    )
 
-                Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.padding(horizontal = 6.dp))
 
-                Text(
-                    text = "Keep a photo to help recognize this item.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                    Column(
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = "Item Photo",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+
+                        Text(
+                            text = "Keep a photo to help recognize this item.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
 
                 if (!removePhoto) {
                     when {
                         photoUri != null -> {
-                            Spacer(modifier = Modifier.height(12.dp))
+                            Spacer(modifier = Modifier.height(10.dp))
 
                             Image(
                                 painter = rememberAsyncImagePainter(photoUri),
                                 contentDescription = "New item photo",
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(220.dp),
+                                    .height(160.dp),
                                 contentScale = ContentScale.Fit
                             )
                         }
 
                         !editedPhotoPath.isNullOrBlank() -> {
-                            Spacer(modifier = Modifier.height(12.dp))
+                            Spacer(modifier = Modifier.height(10.dp))
 
                             Image(
                                 painter = rememberAsyncImagePainter(editedPhotoPath),
                                 contentDescription = "Current item photo",
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(220.dp),
+                                    .height(160.dp),
                                 contentScale = ContentScale.Fit
                             )
                         }
                     }
                 } else {
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
                         text = "The current photo will be removed when you save.",
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error
                     )
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 Button(
                     onClick = {
@@ -2204,9 +2295,9 @@ fun EditItemScreen(
                 }
 
                 if (!editedPhotoPath.isNullOrBlank() || photoUri != null) {
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(6.dp))
 
-                    Button(
+                    TextButton(
                         onClick = {
                             removePhoto = true
                             editedPhotoPath = null
@@ -2219,9 +2310,11 @@ fun EditItemScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
-        // ITEM INFORMATION
+
+
+// ITEM INFORMATION
         Text(
             text = "Item Information",
             style = MaterialTheme.typography.titleLarge
@@ -2233,7 +2326,7 @@ fun EditItemScreen(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(12.dp)
             ) {
                 TextField(
                     value = name,
@@ -2262,49 +2355,53 @@ fun EditItemScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
-                Text(
-                    text = "Category",
-                    style = MaterialTheme.typography.titleSmall
-                )
-
-                Spacer(modifier = Modifier.height(6.dp))
-
-                Box(
-                    modifier = Modifier.fillMaxWidth()
+                // COMPACT CATEGORY SELECTION
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Button(
-                        onClick = {
-                            categoryExpanded = !categoryExpanded
-                        },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text("CATEGORY: $category")
-                    }
+                    Text(
+                        text = "Category",
+                        style = MaterialTheme.typography.titleSmall
+                    )
 
-                    DropdownMenu(
-                        expanded = categoryExpanded,
-                        onDismissRequest = {
-                            categoryExpanded = false
+                    Spacer(modifier = Modifier.weight(1f))
+
+                    Box {
+                        TextButton(
+                            onClick = {
+                                categoryExpanded = !categoryExpanded
+                            }
+                        ) {
+                            Text("$category ▼")
                         }
-                    ) {
-                        categories.forEach { categoryOption ->
-                            DropdownMenuItem(
-                                text = {
-                                    Text(categoryOption)
-                                },
-                                onClick = {
-                                    category = categoryOption
-                                    categoryExpanded = false
-                                }
-                            )
+
+                        DropdownMenu(
+                            expanded = categoryExpanded,
+                            onDismissRequest = {
+                                categoryExpanded = false
+                            }
+                        ) {
+                            categories.forEach { categoryOption ->
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(categoryOption)
+                                    },
+                                    onClick = {
+                                        category = categoryOption
+                                        categoryExpanded = false
+                                    }
+                                )
+                            }
                         }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
+                // IMPORTANT ITEM
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
@@ -2318,15 +2415,17 @@ fun EditItemScreen(
 
                     Text(
                         text = "⭐ Mark as Important",
-                        style = MaterialTheme.typography.bodyLarge
+                        style = MaterialTheme.typography.bodyMedium
                     )
                 }
             }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
-        // LOCATION INFORMATION
+
+
+        // COMPACT LOCATION INFORMATION SECTION
         Text(
             text = "Where to Find It",
             style = MaterialTheme.typography.titleLarge
@@ -2338,8 +2437,9 @@ fun EditItemScreen(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(12.dp)
             ) {
+                // GENERAL LOCATION
                 TextField(
                     value = location,
                     onValueChange = {
@@ -2355,8 +2455,9 @@ fun EditItemScreen(
                     singleLine = true
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
+                // EXACT SPOT
                 TextField(
                     value = specificPlace,
                     onValueChange = {
@@ -2372,8 +2473,9 @@ fun EditItemScreen(
                     singleLine = true
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
+                // STORAGE CONTAINER
                 TextField(
                     value = container,
                     onValueChange = {
@@ -2391,9 +2493,11 @@ fun EditItemScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
-        // ADDITIONAL NOTES
+
+
+        // COMPACT ADDITIONAL NOTES SECTION
         Text(
             text = "Additional Notes",
             style = MaterialTheme.typography.titleLarge
@@ -2405,8 +2509,16 @@ fun EditItemScreen(
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
-                modifier = Modifier.padding(16.dp)
+                modifier = Modifier.padding(12.dp)
             ) {
+                Text(
+                    text = "Add any useful details or reminders about this item.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
                 TextField(
                     value = notes,
                     onValueChange = {
@@ -2417,16 +2529,18 @@ fun EditItemScreen(
                         Text("Notes")
                     },
                     placeholder = {
-                        Text("Add important details or reminders...")
+                        Text("e.g. important details or reminders")
                     },
                     minLines = 4
                 )
             }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
-        // SAVE CHANGES
+
+
+// SAVE CHANGES
         Button(
             onClick = {
                 if (name.isBlank()) {
@@ -2456,17 +2570,17 @@ fun EditItemScreen(
             Text("SAVE CHANGES")
         }
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(6.dp))
 
-        // CANCEL
-        Button(
+// CANCEL
+        TextButton(
             onClick = onCancel,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("CANCEL")
+            Text("← CANCEL")
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(16.dp))
     }
 }
 
