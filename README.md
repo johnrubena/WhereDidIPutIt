@@ -42,4 +42,4 @@ Planned improvements may include:
 
 ## Author
 
-John Rwani
+John Rubena Wani
